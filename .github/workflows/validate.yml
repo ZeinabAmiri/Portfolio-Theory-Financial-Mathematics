@@ -1,0 +1,21 @@
+name: Validate portfolio theory calculations
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python src/task1_annualized_returns.py --input data/synthetic_monthly_prices.csv
+      - run: python src/task2_compounding.py
+      - run: python src/task3_future_value.py --input data/synthetic_monthly_prices.csv --output-dir outputs
+      - run: python src/task4_var_es.py --input data/synthetic_daily_prices.csv --output-dir outputs

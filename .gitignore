@@ -1,0 +1,15 @@
+# Provider-specific or proprietary financial market exports
+/data/private/
+dataset_multistock*.csv
+# Generated artifacts
+/outputs/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+.Rhistory
+.RData
+.Rproj.user/
+.ipynb_checkpoints/
+.DS_Store
